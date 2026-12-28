@@ -1,0 +1,31 @@
+# Hostinger Apache configuration for whatsapp-php-frontend
+DirectoryIndex index.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Block direct access to hidden files (except Let's Encrypt / ACME challenges)
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule (^|/)\. - [F,L]
+
+  # Block direct HTTP access to internal app/ directory and config files
+  RewriteRule ^app(/|$) - [F,L]
+  RewriteRule ^config(\.example)?\.php$ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Optional: set the deployed Node.js API base URL here instead of config.php
+# SetEnv API_BASE_URL "https://api.yourdomain.com"
+
+# Optional: force HTTPS (skip if already enabled in Hostinger hPanel)
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} !=on
+#   RewriteCond %{HTTP:X-Forwarded-Proto} !https
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# </IfModule>
