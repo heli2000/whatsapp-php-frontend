@@ -39,35 +39,26 @@
       &rarr; Link a Device &rarr; Scan this QR code.
     </p>
 
-    <section id="groupSection" hidden>
-      <div class="mode-toggle" role="tablist" aria-label="Message source">
-        <button type="button" class="mode-btn active" id="groupModeBtn" data-mode="group" role="tab" aria-selected="true">
-          Group Messages
-        </button>
-        <button type="button" class="mode-btn" id="channelModeBtn" data-mode="channel" role="tab" aria-selected="false">
-          Channel Messages
-        </button>
-      </div>
-
-      <h3 id="fetchSectionTitle">Fetch Group Messages</h3>
-      <form id="groupForm" class="group-form">
+    <section id="channelSection" hidden>
+      <h3>Fetch Channel Messages</h3>
+      <form id="channelForm" class="channel-form">
         <input
           type="text"
-          id="groupNameInput"
-          name="groupName"
-          placeholder="Enter WhatsApp group name"
+          id="channelInput"
+          name="channel"
+          placeholder="Followed channel name, invite link, or @newsletter JID"
           autocomplete="off"
           required
         >
         <button type="submit" id="fetchMessagesBtn">
-          Fetch Messages
+          Fetch Channel Messages
         </button>
       </form>
-      <p id="channelHint" class="helper-text" hidden>
+      <p id="channelHint" class="helper-text">
         Enter a <strong>followed channel name</strong>, invite link (<code>https://whatsapp.com/channel/...</code>), invite code, or <code>@newsletter</code> JID.
       </p>
 
-      <div id="groupStatus"></div>
+      <div id="channelStatus"></div>
 
       <section id="forwardSection" class="forward-section" hidden>
         <h4>Latest Message</h4>
@@ -89,8 +80,6 @@
         </form>
         <div id="forwardStatus"></div>
       </section>
-
-      <div id="messagesList" class="messages-list"></div>
     </section>
   </main>
 
