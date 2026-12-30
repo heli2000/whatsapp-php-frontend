@@ -1,0 +1,111 @@
+/* WhatsApp Connection & Manual Lookup Page */
+.status-message {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--green-50);
+  border: 1px solid var(--green-100);
+  color: var(--green-900);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.qr-panel {
+  margin-top: 22px;
+  padding: 22px 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, var(--green-50) 0%, #ffffff 100%);
+  border: 1px dashed var(--green-200);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.qr-frame {
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid var(--green-200);
+  box-shadow: var(--shadow-sm);
+}
+
+#qrImage {
+  display: block;
+  width: 240px;
+  height: 240px;
+}
+
+.qr-instructions {
+  margin: 0;
+  max-width: 440px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--slate-700);
+}
+
+/* Manual Forward Box */
+.forward-section {
+  margin-top: 18px;
+  padding: 18px;
+  background: linear-gradient(180deg, var(--teal-50) 0%, var(--green-50) 100%);
+  border: 1px solid var(--teal-200);
+  border-radius: var(--radius-md);
+}
+
+.forward-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.forward-header h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--green-900);
+}
+
+.forward-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--slate-500);
+}
+
+.forward-meta strong {
+  color: var(--teal-700);
+}
+
+.forward-preview {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--slate-900);
+  background: #ffffff;
+  border: 1px solid var(--green-200);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  max-height: 240px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.forward-prompt {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green-900);
+}
+
+@media (max-width: 600px) {
+  #qrImage {
+    width: 210px;
+    height: 210px;
+  }
+}

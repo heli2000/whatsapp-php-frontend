@@ -32,14 +32,66 @@ function getApiBaseUrl(): string
     return 'http://localhost:3001';
 }
 
-function getHomeViewData(): array
+function getAppConfig(): array
 {
     $apiBaseUrl = getApiBaseUrl();
 
     return [
-        'title' => 'WhatsApp Workspace',
         'apiBaseUrl' => $apiBaseUrl,
         'authApiUrl' => $apiBaseUrl . '/api/auth',
+        'configApiUrl' => $apiBaseUrl . '/api/config',
         'whatsappApiUrl' => $apiBaseUrl . '/api/whatsapp',
     ];
+}
+
+/**
+ * Renders a full page with shared layout partials and page-specific assets.
+ *
+ * @param array{
+ *   title: string,
+ *   activePage: string,
+ *   view: string,
+ *   styles?: string[],
+ *   scripts?: string[],
+ *   showNavbar?: bool,
+ *   showLoadingGate?: bool
+ * } $options
+ */
+function renderPage(array $options): void
+{
+    $appConfig = getAppConfig();
+    $page = [
+        'title' => $options['title'],
+        'activePage' => $options['activePage'],
+        'styles' => $options['styles'] ?? [],
+        'scripts' => $options['scripts'] ?? [],
+        'showNavbar' => $options['showNavbar'] ?? true,
+        'showLoadingGate' => $options['showLoadingGate'] ?? true,
+        'appConfig' => $appConfig,
+    ];
+
+    $viewFile = __DIR__ . '/views/' . $options['view'] . '.php';
+    if (!is_file($viewFile)) {
+        throw new RuntimeException('View not found: ' . $options['view']);
+    }
+
+    require __DIR__ . '/partials/header.php';
+
+    if ($page['showNavbar']) {
+        if ($page['showLoadingGate']) {
+            echo '<section id="loadingView" class="loading-screen">'
+                . '<div class="spinner" aria-hidden="true"></div>'
+                . '<p>Checking your session...</p>'
+                . '</section>';
+        }
+        echo '<div id="workspaceView" class="workspace" hidden>';
+        require __DIR__ . '/partials/navbar.php';
+        echo '<main class="workspace-main">';
+        require $viewFile;
+        echo '</main></div>';
+    } else {
+        require $viewFile;
+    }
+
+    require __DIR__ . '/partials/footer.php';
 }
