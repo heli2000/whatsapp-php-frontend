@@ -37,8 +37,9 @@ function getHomeViewData(): array
     $apiBaseUrl = getApiBaseUrl();
 
     return [
-        'title' => 'WhatsApp Connection',
+        'title' => 'WhatsApp Workspace',
         'apiBaseUrl' => $apiBaseUrl,
+        'authApiUrl' => $apiBaseUrl . '/api/auth',
         'whatsappApiUrl' => $apiBaseUrl . '/api/whatsapp',
     ];
 }
